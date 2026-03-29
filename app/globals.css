@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme {
+  --transition-duration-350: 350ms;
+}
+
 :root {
   --bg: #FAFAF8;
   --surface: #F2EDE8;
@@ -59,8 +63,8 @@ body {
   left: 0;
   bottom: -2px;
   width: 100%;
-  height: 1px;
-  background: var(--accent);
+  height: 1.5px;
+  background-color: #bf8f6b;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.3s ease;

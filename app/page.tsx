@@ -229,7 +229,7 @@ function Navbar() {
       <div className="max-w-7xl mx-auto px-8 py-5 flex items-center justify-between">
         <button
           onClick={() => go("home")}
-          className="tracking-[0.1em] uppercase transition-colors"
+          className="tracking-[0.1em] uppercase transition-colors cursor-pointer"
           style={{
             fontFamily: "var(--font-cormorant)",
             fontWeight: 400,
@@ -245,7 +245,7 @@ function Navbar() {
             <li key={l.id}>
               <button
                 onClick={() => go(l.id)}
-                className="nav-link text-[0.8rem] tracking-[0.15em] uppercase transition-colors"
+                className="nav-link text-[0.8rem] tracking-[0.15em] uppercase transition-colors cursor-pointer"
                 style={{
                   fontFamily: "var(--font-dm)",
                   fontWeight: 400,
@@ -259,21 +259,30 @@ function Navbar() {
           <li>
             <button
               onClick={() => go("contact")}
-              className="text-[0.78rem] tracking-[0.12em] uppercase px-5 py-2.5 border transition-all duration-300 hover:bg-[#92694A] hover:border-[#92694A] hover:text-white"
+              className="relative text-[0.78rem] tracking-[0.12em] uppercase px-5 py-2.5 border cursor-pointer overflow-hidden group/cta"
               style={{
                 fontFamily: "var(--font-dm)",
                 borderColor: scrolled ? "#92694A" : "rgba(255,255,255,0.6)",
                 color: scrolled ? "#92694A" : "rgba(255,255,255,0.88)",
                 borderRadius: 0,
+                transition: "color 0.35s ease, border-color 0.35s ease",
               }}
             >
-              Offerte aanvragen
+              {/* fill layer */}
+              <span
+                className="absolute inset-0 translate-y-full group-hover/cta:translate-y-0 transition-transform duration-350 ease-in-out"
+                style={{ backgroundColor: "#92694A" }}
+              />
+              {/* text layer — stays on top */}
+              <span className="relative z-10 group-hover/cta:text-white transition-colors duration-350">
+                Offerte aanvragen
+              </span>
             </button>
           </li>
         </ul>
 
         <button
-          className="md:hidden flex flex-col gap-[5px] p-2"
+          className="md:hidden flex flex-col gap-[5px] p-2 cursor-pointer"
           onClick={() => setOpen((v) => !v)}
           aria-label="Menu"
         >
@@ -422,7 +431,7 @@ function Hero() {
             onClick={() => go("contact")}
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
-            className="px-10 py-4 text-sm tracking-[0.1em] uppercase text-white transition-colors hover:bg-[#7A5640]"
+            className="px-10 py-4 text-sm tracking-[0.1em] uppercase text-white transition-colors hover:bg-[#7A5640] cursor-pointer"
             style={{ fontFamily: "var(--font-dm)", backgroundColor: "#92694A", borderRadius: 0 }}
           >
             Vraag een offerte aan
@@ -431,7 +440,7 @@ function Hero() {
             onClick={() => go("galerij")}
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
-            className="px-10 py-4 text-sm tracking-[0.1em] uppercase text-white border border-white/60 transition-colors hover:bg-white/10"
+            className="px-10 py-4 text-sm tracking-[0.1em] uppercase text-white border border-white/60 transition-colors hover:bg-white/10 cursor-pointer"
             style={{ fontFamily: "var(--font-dm)", borderRadius: 0 }}
           >
             Bekijk ons werk
@@ -736,7 +745,7 @@ function Galerij() {
               />
               <button
                 onClick={() => setLightbox(null)}
-                className="absolute top-3 right-3 w-9 h-9 bg-black/60 text-white flex items-center justify-center text-lg hover:bg-black/80 transition-colors"
+                className="absolute top-3 right-3 w-9 h-9 bg-black/60 text-white flex items-center justify-center text-lg hover:bg-black/80 transition-colors cursor-pointer"
               >
                 ×
               </button>
@@ -941,7 +950,7 @@ function Contact() {
             type="submit"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="w-full py-4 text-sm tracking-[0.12em] uppercase text-white transition-colors hover:bg-[#7A5640]"
+            className="w-full py-4 text-sm tracking-[0.12em] uppercase text-white transition-colors hover:bg-[#7A5640] cursor-pointer"
             style={{ fontFamily: "var(--font-dm)", backgroundColor: "#92694A", borderRadius: 0 }}
           >
             Verstuur
