@@ -10,6 +10,7 @@ interface GalleryImg {
   src: string;
   alt: string;
   tall?: boolean;
+  position?: string;
 }
 
 // ─── DATA ─────────────────────────────────────────────────────────────────────
@@ -68,10 +69,10 @@ const SERVICES = [
 ];
 
 const GALLERY: GalleryImg[] = [
-  { src: "https://images.unsplash.com/photo-1691010740417-9a2b68b9a953?auto=format&fit=crop&w=600&h=400", alt: "Laminaatvloer installatie" },
-  { src: "https://images.unsplash.com/photo-1663145113135-cd13616d10d3?auto=format&fit=crop&w=600&h=800", alt: "PVC vloer woonkamer", tall: true },
-  { src: "https://images.unsplash.com/photo-1683299604786-72386a4702f3?auto=format&fit=crop&w=600&h=600", alt: "Vloer afwerking detail" },
-  { src: "https://images.unsplash.com/photo-1582483730092-2f066a986d7d?auto=format&fit=crop&w=600&h=400", alt: "Traprenovatie laminaat" },
+  { src: "/assets/os-media-8PmDhXZbvB4-unsplash.jpg", alt: "Visgraat vloer keuken", position: "bottom" },
+  { src: "/assets/ralph-darabos-ccydTEH5x7E-unsplash.jpg", alt: "Donkere visgraat slaapkamer", tall: true, position: "bottom" },
+  { src: "/assets/julia-aX1TTOuq83M-unsplash.jpg", alt: "Warme houten vloer woonkamer", position: "bottom" },
+  { src: "/assets/steven-wong-TKtX__4StxM-unsplash.jpg", alt: "Glanzende houten vloer met daglicht", position: "center" },
 ];
 
 const REVIEWS = [
@@ -531,10 +532,10 @@ function OverOns() {
           style={{ height: 460 }}
         >
           <Image
-            src="https://images.unsplash.com/photo-1582483730092-2f066a986d7d?auto=format&fit=crop&w=800&h=600"
+            src="/assets/julia-kffkjgreORE-unsplash.jpg"
             alt="Professionele vloerinstallatie"
             fill
-            className="object-cover"
+            className="object-cover object-bottom"
             style={{ filter: "sepia(15%)" }}
             sizes="(max-width: 768px) 100vw, 50vw"
           />
@@ -627,7 +628,7 @@ function Diensten() {
 
 // ─── GALERIJ ──────────────────────────────────────────────────────────────────
 
-function GalleryItem({ img, onClick, delay = 0 }: { img: GalleryImg; onClick: () => void; delay?: number }) {
+function GalleryItem({ img, onClick, delay = 0 }: { img: GalleryImg; onClick: () => void; delay?: number; }) {
   return (
     <motion.div
       variants={revealUp}
@@ -643,7 +644,7 @@ function GalleryItem({ img, onClick, delay = 0 }: { img: GalleryImg; onClick: ()
         alt={img.alt}
         fill
         className="object-cover transition-all duration-500 group-hover:scale-[1.04] group-hover:[filter:grayscale(0%)]"
-        style={{ filter: "grayscale(20%)" }}
+        style={{ filter: "grayscale(20%)", objectPosition: img.position ?? "center" }}
         sizes="(max-width: 768px) 100vw, 50vw"
       />
       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/35 transition-all duration-400 flex items-center justify-center">
